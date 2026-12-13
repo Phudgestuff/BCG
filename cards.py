@@ -1,12 +1,12 @@
 import yaml
 from pathlib import Path
-from typing import TypedDict
+from typing import TypedDict, cast
 from enum import Enum
 
-class CharInfo(TypedDict):
+class CharInfo(TypedDict, total=True):
     pass
 
-class ItemInfo(TypedDict):
+class ItemInfo(TypedDict, total=True):
     pass
 
 class CardType(Enum):
@@ -22,17 +22,20 @@ def get_card_info(card_type: CardType, id: int) -> dict:
         case CardType.ITEM:
             card_path = db_dir / 'items'
 
-    char_file = None
+    card_file = None
 
     for file in card_path.glob("*.yaml"):
-        if file.name.startswith(id):
-            char_file = file
+        if file.name.startswith(str(id)):
+            card_file = file
 
-    with open(char_file, "rt") as file:
-        return yaml.load(file.read())
+    if (card_file is None):
+        raise FileNotFoundError("Card .yaml file not found {id}.yaml")
+
+    with open(card_file, "rt") as file:
+        return yaml.safe_load(file.read())
 
 def get_char_info(id: int) -> CharInfo:
-    return get_card_info(CardType.CHAR, id)
+    return cast(CharInfo, get_card_info(CardType.CHAR, id))
 
 def get_item_info(id: int) -> ItemInfo:
-    return get_card_info(CardType.ITEM, id)
+    return cast(ItemInfo, get_card_info(CardType.ITEM, id))
