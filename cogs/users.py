@@ -3,7 +3,7 @@ from db import db
 import disnake
 from disnake.ext import commands
 
-class UserCog(commands.Cog):
+class UsersCog(commands.Cog):
     def __init__(self, bot: commands.InteractionBot):
         self.bot = bot
 
@@ -19,4 +19,4 @@ class UserCog(commands.Cog):
         add_id(uid)
 
 def setup(bot: commands.InteractionBot):
-    bot.add_cog(UserCog(bot))
+    bot.add_cog(UsersCog(bot))
