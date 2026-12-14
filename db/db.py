@@ -93,3 +93,24 @@ def grant_card(uid: int, card_id: str, rarity: Rarity) -> None:
             """,
             (uid, card_id, rarity.name)
         )
+
+def get_user_cards(uid: int) -> list[dict[str, str | int | Rarity]]:
+    with conn:
+        cards = conn.execute(
+            """
+            SELECT card_id, amount, rarity FROM users_cards
+            WHERE user_id = ?
+            """,
+            (uid,)
+        ).fetchall()
+    cards_list = []
+    if cards is None:
+        return cards_list
+
+    for card in cards:
+        cards_list.append({
+            "id": card['card_id'],
+            "amount": card['amount'],
+            "rarity": Rarity(card['rarity'])
+        })
+    return cards_list
