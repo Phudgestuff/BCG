@@ -1,5 +1,6 @@
 from pathlib import Path
 import sqlite3
+from cards.card_info import Rarity
 
 # create db file if it doesn't exist
 db_file = Path("db") / "users.db"
@@ -51,3 +52,18 @@ def incr_user_msgs(id: int) -> bool:
 
     # new pack every 30 messages
     return user['messages_sent'] % 30 == 0
+
+def grant_card(uid: int, card_id: str, rarity: Rarity) -> None:
+    """
+    Grant a user a card
+    """
+    with conn:
+        conn.execute(
+            """
+            INSERT INTO users_cards(user_id, card_id, rarity)
+            VALUES(?, ?, ?)
+            ON CONFLICT (user_id, card_id, rarity) DO
+            UPDATE SET amount = amount + 1
+            """,
+            (uid, card_id, rarity.name)
+        )
