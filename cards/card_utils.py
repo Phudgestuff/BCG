@@ -1,13 +1,8 @@
 import yaml
 from pathlib import Path
-from typing import TypedDict, cast
+from typing import cast
 from enum import Enum
-
-class CharInfo(TypedDict, total=True):
-    pass
-
-class AbilityInfo(TypedDict, total=True):
-    pass
+from cards.card_info import CharInfo, AbilityInfo
 
 class CardType(Enum):
     CHAR = 1
