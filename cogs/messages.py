@@ -14,7 +14,7 @@ class MessagesCog(commands.Cog):
         uid = message.author.id
         gets_pack = db.incr_user_msgs(uid)
         if gets_pack:
-            await message.reply("You have earned a new card pack! View your packs with `/pack view`.")
+            await message.reply("You have earned a new card pack! View your packs with `/packs`.")
             db.give_pack(uid)
 
 def setup(bot: commands.InteractionBot):
