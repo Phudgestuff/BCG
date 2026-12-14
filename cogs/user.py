@@ -11,7 +11,7 @@ class UserCog(commands.Cog):
     async def start(self, ctx: disnake.ApplicationCommandInteraction):
         uid = ctx.user.id
         if user_exists(uid):
-            await ctx.response.send_message("You have already started BCG", ephemeral=True)
+            await ctx.response.send_message("You have already joined BCG", ephemeral=True)
             return
 
         db.create_user(uid)
