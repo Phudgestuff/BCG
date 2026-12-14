@@ -1,5 +1,7 @@
 import json
 import disnake
+from db.db import close_db_connection
+from pathlib import Path
 from disnake.ext import commands
 
 bot = commands.InteractionBot()
@@ -7,8 +9,15 @@ bot = commands.InteractionBot()
 with open("token.json", "r") as file:
     token = json.loads(file.read())['token']
 
+for file in Path("cogs").glob("*.py"):
+    if not file.name.startswith("_"):
+        bot.load_extension(f"cogs.{file.stem}")
+
 @bot.event
 async def on_ready():
     print(f"logged in: {bot.user}")
 
-bot.run(token)
+try:
+    bot.run(token)
+finally:
+    close_db_connection()

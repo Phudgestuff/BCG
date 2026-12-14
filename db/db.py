@@ -1,0 +1,53 @@
+from pathlib import Path
+import sqlite3
+
+# create db file if it doesn't exist
+db_file = Path("db") / "users.db"
+if not db_file.exists():
+    db_file.touch(exist_ok=True)
+
+conn = sqlite3.connect("db/users.db")
+conn.row_factory = sqlite3.Row
+
+# run schema to create required tables
+schema_path = Path("db") / "schema.sql"
+with open(schema_path, "rt") as schema:
+    conn.executescript(schema.read())
+
+def close_db_connection() -> None:
+    conn.close()
+
+def create_user(id: int) -> None:
+    """
+    Create a new user record in the database
+    """
+    with conn:
+        conn.execute(
+            """
+            INSERT INTO users(id)
+            VALUES(?)
+            """,
+            (id,)
+        )
+
+def incr_user_msgs(id: int) -> bool:
+    """
+    Increment messages_sent for a given user.
+    Return True if the user is to be given a new pack, False otherwise
+    """
+    with conn:
+        user = conn.execute(
+            """
+            UPDATE users
+            SET messages_sent = messages_sent + 1
+            WHERE id = ?
+            RETURNING messages_sent
+            """,
+            (id,),
+        ).fetchone()
+
+    if user is None:
+        return False
+
+    # new pack every 30 messages
+    return user['messages_sent'] % 30 == 0
