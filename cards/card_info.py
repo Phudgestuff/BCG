@@ -8,9 +8,9 @@ class CharInfo(TypedDict, total=True):
     attack: dict[str, int]
     defence: dict[str, int]
     speed: int
-    special: str
-    passive: str
-    custom_specials: dict[str, str]
+    special: str | None
+    passive: str | None
+    custom_specials: dict[str, str] | None
 
 class AbilityInfo(TypedDict, total=True):
     name: str
