@@ -87,7 +87,7 @@ def give_pack(uid: int) -> None:
     with conn:
         conn.execute(
             """
-            UPDATE TABLE users
+            UPDATE users
             SET packs = packs + 1
             WHERE id = ?
             """,
