@@ -1,3 +1,4 @@
+from enum import Enum
 from typing import TypedDict
 
 class CharInfo(TypedDict, total=True):
@@ -21,3 +22,11 @@ class AbilityInfo(TypedDict, total=True):
     defence: dict[str, float]
     speed: float
     special: str
+
+class Rarity(Enum):
+    COMMON = 1
+    UNCOMMON = 2
+    RARE = 3
+    ULTRA_RARE = 4
+    LEGENDARY = 5
+    MYTHIC = 6

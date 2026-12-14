@@ -6,12 +6,13 @@ CREATE TABLE IF NOT EXISTS users(
 CREATE TABLE IF NOT EXISTS users_cards (
     user_id TEXT NOT NULL,
     card_id TEXT NOT NULL,
+    amount  INTEGER NOT NULL DEFAULT 1,
 
     rarity  TEXT CHECK( rarity IN (
         'COMMON',
         'UNCOMMON',
         'RARE',
-        'ULTRA RARE',
+        'ULTRA_RARE',
         'LEGENDARY',
         'MYTHIC'
     )) NOT NULL,
