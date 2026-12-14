@@ -4,11 +4,11 @@ CREATE TABLE IF NOT EXISTS users(
 );
 
 CREATE TABLE IF NOT EXISTS users_cards (
-    user_id TEXT NOT NULL,
-    card_id TEXT NOT NULL,
-    amount  INTEGER NOT NULL DEFAULT 1,
+    user_id TEXT        NOT NULL,
+    card_id TEXT        NOT NULL,
+    amount  INTEGER     NOT NULL DEFAULT 1,
 
-    rarity  TEXT CHECK( rarity IN (
+    rarity  TEXT        CHECK( rarity IN (
         'COMMON',
         'UNCOMMON',
         'RARE',
@@ -17,5 +17,6 @@ CREATE TABLE IF NOT EXISTS users_cards (
         'MYTHIC'
     )) NOT NULL,
 
+    PRIMARY KEY (user_id, card_id, rarity) UNIQUE,
     FOREIGN KEY(user_id) REFERENCES users(id)
 );
