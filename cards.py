@@ -6,12 +6,12 @@ from enum import Enum
 class CharInfo(TypedDict, total=True):
     pass
 
-class ItemInfo(TypedDict, total=True):
+class AbilityInfo(TypedDict, total=True):
     pass
 
 class CardType(Enum):
     CHAR = 1
-    ITEM = 2
+    ABILITY = 2
 
 def get_card_info(card_type: CardType, id: int) -> dict:
     db_dir = Path('db') / 'cards'
@@ -19,8 +19,8 @@ def get_card_info(card_type: CardType, id: int) -> dict:
     match card_type:
         case CardType.CHAR:
             card_path = db_dir / 'characters'
-        case CardType.ITEM:
-            card_path = db_dir / 'items'
+        case CardType.ABILITY:
+            card_path = db_dir / 'ability'
 
     card_file = None
 
@@ -37,5 +37,5 @@ def get_card_info(card_type: CardType, id: int) -> dict:
 def get_char_info(id: int) -> CharInfo:
     return cast(CharInfo, get_card_info(CardType.CHAR, id))
 
-def get_item_info(id: int) -> ItemInfo:
-    return cast(ItemInfo, get_card_info(CardType.ITEM, id))
+def get_ability_info(id: int) -> AbilityInfo:
+    return cast(AbilityInfo, get_card_info(CardType.ABILITY, id))
