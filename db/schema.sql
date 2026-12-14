@@ -1,5 +1,6 @@
 CREATE TABLE IF NOT EXISTS users(
-    id TEXT PRIMARY KEY
+    id              TEXT PRIMARY KEY
+    messages_sent   INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS users_cards (
