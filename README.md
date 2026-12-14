@@ -1,3 +1,6 @@
+# BCG
+This is a trading card game themed around text-based D&D campaigns I do with my friends.
+
 # BCG gameplay
 ## Collecting
 Get cards packs by sending messages.
