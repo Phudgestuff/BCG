@@ -22,3 +22,11 @@ defence:
   spirit: 1
 
 speed: 1
+
+# character special if exists
+special: example_char_special
+
+# custom specials from combos
+custom_specials:
+  # item id: special id
+  example_item: example_custom_special

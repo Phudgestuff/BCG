@@ -10,3 +10,19 @@ image: yes
 
 description: |
   This ability is an example, it does something... probably.
+
+# stat modifiers
+attack:
+  magic: 1
+  power: 1
+  spirit: 1
+
+defence:
+  magic: 1
+  power: 1
+  spirit: 1
+
+speed: 1
+
+# special abilities
+special: example_ability_special
