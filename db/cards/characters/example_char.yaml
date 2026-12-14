@@ -1,6 +1,6 @@
 # AN EXMAPLE CHARACTER CARD
 name: Example Character
-dnd: Exmaple dnd
+dnd: Exmaple dnd  # required
 
 # if an image exists for this character card
 # if yes, then the image is located at db/images/characters/id.png
@@ -9,3 +9,16 @@ image: yes
 # a short description
 description: |
   This character is an example, they have some abilities... probably.
+
+# stats
+attack:
+  magic: 1
+  power: 1
+  spirit: 1
+
+defence:
+  magic: 1
+  power: 1
+  spirit: 1
+
+speed: 1
