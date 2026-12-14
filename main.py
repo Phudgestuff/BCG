@@ -1,5 +1,4 @@
 import json
-import disnake
 from db.db import close_db_connection
 from pathlib import Path
 from disnake.ext import commands
