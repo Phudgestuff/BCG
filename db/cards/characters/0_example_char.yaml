@@ -1,2 +1,11 @@
 # AN EXMAPLE CHARACTER CARD
-name: Example character
+name: Example Character
+dnd: Exmaple dnd
+
+# if an image exists for this character card
+# if yes, then the image is located at db/images/characters/id.png
+image: yes
+
+# a short description
+description: |
+  This character is an example, they have some abilities... probably.

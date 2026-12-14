@@ -1,0 +1,12 @@
+# EXAMPLE ITEM CARD
+name: Example Item
+
+# this field can be omitted or set to 'original' if the item is original
+dnd: Example dnd
+
+# if there exists an image for this item card
+# if yes, then the image is located at db/images/items/id.png
+image: yes
+
+description: |
+  This item is an example, it does something... probably.
