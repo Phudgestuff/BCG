@@ -53,6 +53,20 @@ def incr_user_msgs(id: int) -> bool:
     # new pack every 30 messages
     return user['messages_sent'] % 30 == 0
 
+def give_pack(uid: int) -> None:
+    """
+    Give a user a new pack
+    """
+    with conn:
+        conn.execute(
+            """
+            UPDATE TABLE users
+            SET packs = packs + 1
+            WHERE id = ?
+            """,
+            (id,)
+        )
+
 def grant_card(uid: int, card_id: str, rarity: Rarity) -> None:
     """
     Grant a user a card
