@@ -18,7 +18,7 @@ with open(schema_path, "rt") as schema:
 def close_db_connection() -> None:
     conn.close()
 
-def create_user(id: int) -> None:
+def create_user(uid: int) -> None:
     """
     Create a new user record in the database
     """
@@ -28,7 +28,7 @@ def create_user(id: int) -> None:
             INSERT INTO users(id)
             VALUES(?)
             """,
-            (id,)
+            (uid,)
         )
 
 def get_all_existing_ids() -> list[int]:
@@ -43,7 +43,7 @@ def get_all_existing_ids() -> list[int]:
         ).fetchall()
     return [row['id'] for row in users]
 
-def incr_user_msgs(id: int) -> bool:
+def incr_user_msgs(uid: int) -> bool:
     """
     Increment messages_sent for a given user.
     Return True if the user is to be given a new pack, False otherwise
@@ -56,7 +56,7 @@ def incr_user_msgs(id: int) -> bool:
             WHERE id = ?
             RETURNING messages_sent
             """,
-            (id,),
+            (uid,),
         ).fetchone()
 
     if user is None:
@@ -64,6 +64,21 @@ def incr_user_msgs(id: int) -> bool:
 
     # new pack every 30 messages
     return user['messages_sent'] % 30 == 0
+
+def get_amount_packs(uid: int) -> int:
+    """
+    Return the amount of packs a user has
+    """
+    with conn:
+        row = conn.execute(
+            """
+            SELECT packs FROM users
+            WHERE id = ?
+            """,
+            (uid,)
+        ).fetchone()
+
+    return row['packs']
 
 def give_pack(uid: int) -> None:
     """
@@ -76,7 +91,7 @@ def give_pack(uid: int) -> None:
             SET packs = packs + 1
             WHERE id = ?
             """,
-            (id,)
+            (uid,)
         )
 
 def grant_card(uid: int, card_id: str, rarity: Rarity) -> None:
