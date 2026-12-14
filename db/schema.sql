@@ -18,6 +18,6 @@ CREATE TABLE IF NOT EXISTS users_cards (
         'MYTHIC'
     )) NOT NULL,
 
-    PRIMARY KEY (user_id, card_id, rarity) UNIQUE,
+    PRIMARY KEY (user_id, card_id, rarity),
     FOREIGN KEY(user_id) REFERENCES users(id)
 );
