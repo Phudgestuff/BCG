@@ -31,6 +31,18 @@ def create_user(id: int) -> None:
             (id,)
         )
 
+def get_all_existing_ids() -> list[int]:
+    """
+    Return a list with all ids of users who have records in the database
+    """
+    with conn:
+        users = conn.execute(
+            """
+            SELECT id FROM users
+            """
+        ).fetchall()
+    return [row['id'] for row in users]
+
 def incr_user_msgs(id: int) -> bool:
     """
     Increment messages_sent for a given user.
