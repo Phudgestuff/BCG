@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS users(
-    id              TEXT PRIMARY KEY
+    id              INTEGER PRIMARY KEY
     messages_sent   INTEGER NOT NULL DEFAULT 0
 );
 
