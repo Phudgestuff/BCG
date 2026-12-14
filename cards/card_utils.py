@@ -14,7 +14,7 @@ class CardType(Enum):
     ABILITY = 2
 
 def get_card_info(card_type: CardType, id: str) -> dict:
-    db_dir = Path('db') / 'cards'
+    db_dir = Path('cards')
 
     match card_type:
         case CardType.CHAR:
