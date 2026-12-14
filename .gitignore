@@ -2,3 +2,5 @@ __pycache__/
 venv
 
 token.json
+
+db/users.db
