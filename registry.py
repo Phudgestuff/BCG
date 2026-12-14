@@ -1,0 +1,42 @@
+from collections.abc import Callable
+from typing import Any
+
+Special = Callable[..., Any]
+Passive = Callable[..., Any]
+_SPECIAL_REGISTRY: dict[str, Special] = {}
+_PASSIVE_REGISTRY: dict[str, Passive] = {}
+
+
+def register_special(name: str) -> Callable[[Special], Special]:
+    def decorator(func: Special) -> Special:
+        print(f'registering special {name}')
+        if name in _SPECIAL_REGISTRY:
+            raise ValueError(f"Duplicate special registered: {name!r}")
+        _SPECIAL_REGISTRY[name] = func
+        return func
+    return decorator
+
+def get_special(name: str) -> Special:
+    try:
+        return _SPECIAL_REGISTRY[name]
+    except KeyError as e:
+        raise KeyError(f"Unknown special: {name!r}") from e
+
+# same functionality as specials, but using different names
+def register_passive(name: str) -> Callable[[Passive], Passive]:
+    def decorator(func: Passive) -> Passive:
+        print(f'registering passive {name}')
+        if name in _PASSIVE_REGISTRY:
+            raise ValueError(f"Duplicate passive registered: {name!r}")
+        _PASSIVE_REGISTRY[name] = func
+        return func
+    return decorator
+
+def get_passive(name: str) -> Passive:
+    try:
+        return _PASSIVE_REGISTRY[name]
+    except KeyError as e:
+        raise KeyError(f"Unknown passive: {name!r}") from e
+
+import specials
+import passives

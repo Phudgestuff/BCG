@@ -1,4 +1,4 @@
-from special_registry import register_special
+from registry import register_special
 
 @register_special("example_char_special")
 def example_char_special():
