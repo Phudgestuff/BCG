@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import cast
 from enum import Enum
 from typing import TypedDict
-from cards.card_info import CharInfo, AbilityInfo, Rarity
+from cards.card_info import CharInfo, AbilityInfo, Rarity, set_defaults
 
 # cache id list, chars dir, and abilities dir
 cards_dir = Path('cards')
@@ -43,7 +43,9 @@ def get_card_info(card_type: CardType, id: str) -> dict:
         raise FileNotFoundError(f"Card .yaml file not found {id}.yaml")
 
     with open(card_file, "rt") as file:
-        return yaml.safe_load(file.read())
+        data: dict = yaml.safe_load(file.read())
+
+    return set_defaults(data)
 
 def get_char_info(id: str) -> CharInfo:
     """

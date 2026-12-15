@@ -1,5 +1,5 @@
 from enum import Enum
-from typing import TypedDict
+from typing import TypedDict, NotRequired
 
 class CharInfo(TypedDict, total=True):
     name: str
@@ -9,9 +9,9 @@ class CharInfo(TypedDict, total=True):
     attack: dict[str, int]
     defence: dict[str, int]
     speed: int
-    special: str | None
+    special: NotRequired[str | None]
     passive: str | None
-    custom_specials: dict[str, str] | None
+    custom_specials: NotRequired[dict[str, str] | None]
 
 class AbilityInfo(TypedDict, total=True):
     name: str
@@ -22,6 +22,13 @@ class AbilityInfo(TypedDict, total=True):
     defence: dict[str, float]
     speed: float
     special: str
+
+def set_defaults(data: dict) -> dict:
+    data.setdefault("dnd", None)
+    data.setdefault("special", None)
+    data.setdefault("passive", None)
+    data.setdefault("custom_specials", None)
+    return data
 
 class Rarity(Enum):
     COMMON = 1
