@@ -31,9 +31,9 @@ def set_defaults(data: dict) -> dict:
     return data
 
 class Rarity(Enum):
-    COMMON = 1
-    UNCOMMON = 2
-    RARE = 3
-    ULTRA_RARE = 4
-    LEGENDARY = 5
-    MYTHIC = 6
+    COMMON = "COMMON"
+    UNCOMMON = "UNCOMMON"
+    RARE = "RARE"
+    ULTRA_RARE = "ULTRA_RARE"
+    LEGENDARY = "LEGENDARY"
+    MYTHIC = "MYTHIC"
