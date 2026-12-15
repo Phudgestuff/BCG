@@ -25,8 +25,6 @@ def get_card_info(card_type: CardType, id: str) -> dict:
     Returns the contents of a card's YAML file, either a character
     card or an ability card, specified by the card_type parameter.
     """
-    cards_dir = Path('cards')
-
     match card_type:
         case CardType.CHAR:
             card_path = chars_dir
