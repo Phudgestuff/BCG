@@ -9,6 +9,10 @@ class CardType(Enum):
     ABILITY = 2
 
 def get_card_info(card_type: CardType, id: str) -> dict:
+    """
+    Returns the contents of a card's YAML file, either a character
+    card or an ability card, specified by the card_type parameter.
+    """
     db_dir = Path('cards')
 
     match card_type:
@@ -30,7 +34,13 @@ def get_card_info(card_type: CardType, id: str) -> dict:
         return yaml.safe_load(file.read())
 
 def get_char_info(id: str) -> CharInfo:
+    """
+    Returns the contents of a character card's YAML file.
+    """
     return cast(CharInfo, get_card_info(CardType.CHAR, id))
 
 def get_ability_info(id: str) -> AbilityInfo:
+    """
+    Returns the contenst of an ability card's YAML file.
+    """
     return cast(AbilityInfo, get_card_info(CardType.ABILITY, id))
