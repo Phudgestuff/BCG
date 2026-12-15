@@ -3,7 +3,6 @@ import random
 from pathlib import Path
 from typing import cast
 from enum import Enum
-from typing import TypedDict
 from cards.card_info import CharInfo, AbilityInfo, Rarity, set_defaults
 
 # cache id list, chars dir, and abilities dir
