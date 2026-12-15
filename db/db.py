@@ -1,6 +1,7 @@
 from pathlib import Path
 import sqlite3
 from cards.card_info import Rarity
+from typing import TypedDict
 
 # create db file if it doesn't exist
 db_file = Path("db") / "users.db"
@@ -123,7 +124,12 @@ def grant_card(uid: int, card_id: str, rarity: Rarity) -> None:
             (uid, card_id, rarity.name)
         )
 
-def get_user_cards(uid: int) -> list[dict[str, str | int | Rarity]]:
+class InventoryEntry(TypedDict):
+    id: str
+    amount: int
+    rarity: Rarity
+
+def get_user_cards(uid: int) -> list[InventoryEntry]:
     with conn:
         cards = conn.execute(
             """
