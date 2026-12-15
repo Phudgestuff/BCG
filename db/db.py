@@ -94,6 +94,20 @@ def give_pack(uid: int) -> None:
             (uid,)
         )
 
+def consume_pack(uid: int) -> None:
+    """
+    Decrease the amount of packs a user has by one
+    """
+    with conn:
+        conn.execute(
+            """
+            UPDATE users
+            SET packs = packs - 1
+            WHERE id = ?
+            """,
+            (uid,)
+        )
+
 def grant_card(uid: int, card_id: str, rarity: Rarity) -> None:
     """
     Grant a user a card
