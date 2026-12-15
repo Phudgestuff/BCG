@@ -11,9 +11,9 @@ cards_dir = Path('cards')
 chars_dir = cards_dir / "characters"
 abilities_dir = cards_dir / "abilities"
 # get only the ids (file names without extensions)
-char_ids = [id.name.split(".")[0] for id in chars_dir.glob("*.yaml")]
+char_ids = [file.name.split(".")[0] for file in chars_dir.glob("*.yaml")]
 ability_ids = [
-    id.name.split(".")[0] for id in abilities_dir.glob(".yaml")]
+    file.name.split(".")[0] for file in abilities_dir.glob("*.yaml")]
 all_ids = char_ids + ability_ids
 
 class CardType(Enum):
@@ -39,8 +39,8 @@ def get_card_info(card_type: CardType, id: str) -> dict:
 
     card_file = card_path / f"{id}.yaml"
 
-    if (not card_file.exists()):
-        raise FileNotFoundError("Card .yaml file not found {id}.yaml")
+    if not card_file.exists():
+        raise FileNotFoundError(f"Card .yaml file not found {id}.yaml")
 
     with open(card_file, "rt") as file:
         return yaml.safe_load(file.read())
