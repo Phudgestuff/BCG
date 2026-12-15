@@ -1,8 +1,11 @@
 import yaml
+import os
+import random
 from pathlib import Path
 from typing import cast
 from enum import Enum
-from cards.card_info import CharInfo, AbilityInfo
+from typing import TypedDict
+from cards.card_info import CharInfo, AbilityInfo, Rarity
 
 class CardType(Enum):
     CHAR = 1
@@ -44,3 +47,41 @@ def get_ability_info(id: str) -> AbilityInfo:
     Returns the contenst of an ability card's YAML file.
     """
     return cast(AbilityInfo, get_card_info(CardType.ABILITY, id))
+
+def gen_rarity() -> Rarity:
+    """
+    Generate a random rarity with weighting for each tier.
+    """
+    rand = random.randint(1, 100)
+    # 1% mythic, 3% legendary, 6% ultra rare, 10% rare, 20% uncommon, 60% common
+    if rand == 1:
+        rarity = Rarity.MYTHIC
+    elif rand <= 4:
+        rarity = Rarity.LEGENDARY
+    elif rand <= 10:
+        rarity = Rarity.ULTRA_RARE
+    elif rand <= 20:
+        rarity = Rarity.RARE
+    elif rand <= 40:
+        rarity = Rarity.UNCOMMON
+    else:
+        rarity = Rarity.COMMON
+    return rarity
+
+def gen_pack(*, card_amount: int) -> list[tuple[str, Rarity]]:
+    """
+    Returns a list containing a specified amount of random card ids with
+    rarities
+    """
+    cards_dir = Path('cards')
+    chars_dir = cards_dir / "characters"
+    abilities_dir = cards_dir / "abilities"
+
+    # get only the ids (file names without extensions)
+    char_ids = [id.split(".")[0] for id in os.listdir(chars_dir)]
+    ability_ids = [id.split(".")[0] for id in os.listdir(abilities_dir)]
+
+    all_ids = char_ids + ability_ids
+    # choose random cards (duplicates allowed)
+    ids = [random.choice(all_ids) for _ in range(0, card_amount)]
+    return [(id, gen_rarity()) for id in ids]
