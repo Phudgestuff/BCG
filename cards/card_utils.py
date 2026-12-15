@@ -37,13 +37,9 @@ def get_card_info(card_type: CardType, id: str) -> dict:
         case CardType.ABILITY:
             card_path = abilities_dir
 
-    card_file = None
+    card_file = card_path / f"{id}.yaml"
 
-    for file in card_path.glob("*.yaml"):
-        if file.name.startswith(id):
-            card_file = file
-
-    if (card_file is None):
+    if (not card_file.exists()):
         raise FileNotFoundError("Card .yaml file not found {id}.yaml")
 
     with open(card_file, "rt") as file:
