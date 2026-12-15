@@ -74,9 +74,19 @@ class PacksCog(commands.Cog):
 
     @commands.slash_command(description="Open a pack")
     async def open(self, ctx: disnake.ApplicationCommandInteraction):
-        cards = cutil.gen_pack(card_amount=5)
+        uid = ctx.user.id
+        if not user_exists(uid):
+            await ctx.response.send_message("You have not joined BCG.", ephemeral=True)
+            return
 
-        # user card granting logic here
+        if db.get_amount_packs(uid) < 1:
+            await ctx.response.send_message("You do not have any packs to open.", ephemeral=True)
+            return
+
+        cards = cutil.gen_pack(card_amount=5)
+        for (card, rarity) in cards:
+            db.grant_card(uid, card, rarity)
+        db.consume_pack(uid)
 
         formatted_cards = self.format_cards(cards)
         embed = disnake.Embed(
