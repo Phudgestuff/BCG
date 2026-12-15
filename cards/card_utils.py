@@ -7,6 +7,16 @@ from enum import Enum
 from typing import TypedDict
 from cards.card_info import CharInfo, AbilityInfo, Rarity
 
+# cache id list, chars dir, and abilities dir
+cards_dir = Path('cards')
+chars_dir = cards_dir / "characters"
+abilities_dir = cards_dir / "abilities"
+# get only the ids (file names without extensions)
+char_ids = [id.name.split(".")[0] for id in chars_dir.glob("*.yaml")]
+ability_ids = [
+    id.name.split(".")[0] for id in abilities_dir.glob(".yaml")]
+all_ids = char_ids + ability_ids
+
 class CardType(Enum):
     CHAR = 1
     ABILITY = 2
@@ -20,9 +30,9 @@ def get_card_info(card_type: CardType, id: str) -> dict:
 
     match card_type:
         case CardType.CHAR:
-            card_path = cards_dir / 'characters'
+            card_path = chars_dir
         case CardType.ABILITY:
-            card_path = cards_dir / 'abilities'
+            card_path = abilities_dir
 
     card_file = None
 
@@ -73,15 +83,6 @@ def gen_pack(*, card_amount: int) -> list[tuple[str, Rarity]]:
     Returns a list containing a specified amount of random card ids with
     rarities
     """
-    cards_dir = Path('cards')
-    chars_dir = cards_dir / "characters"
-    abilities_dir = cards_dir / "abilities"
-
-    # get only the ids (file names without extensions)
-    char_ids = [id.split(".")[0] for id in os.listdir(chars_dir)]
-    ability_ids = [id.split(".")[0] for id in os.listdir(abilities_dir)]
-
-    all_ids = char_ids + ability_ids
     # choose random cards (duplicates allowed)
     ids = [random.choice(all_ids) for _ in range(0, card_amount)]
     return [(id, gen_rarity()) for id in ids]
