@@ -20,6 +20,12 @@ class CardType(Enum):
     CHAR = 1
     ABILITY = 2
 
+def get_card_type(id: str) -> CardType:
+    if id in char_ids:
+        return CardType.CHAR
+    else:
+        return CardType.ABILITY
+
 def get_card_info(card_type: CardType, id: str) -> dict:
     """
     Returns the contents of a card's YAML file, either a character
@@ -74,6 +80,24 @@ def gen_rarity() -> Rarity:
     else:
         rarity = Rarity.COMMON
     return rarity
+
+def format_rarity(rarity: Rarity) -> str:
+    """
+    Format the a rarity enum into a string.
+    """
+    match rarity:
+        case Rarity.COMMON:
+            return "Common"
+        case Rarity.UNCOMMON:
+            return "Uncommon"
+        case Rarity.RARE:
+            return "Rare"
+        case Rarity.ULTRA_RARE:
+            return "Ultra Rare"
+        case Rarity.LEGENDARY:
+            return "Legendary"
+        case Rarity.MYTHIC:
+            return "Mythic"
 
 def gen_pack(*, card_amount: int) -> list[tuple[str, Rarity]]:
     """
