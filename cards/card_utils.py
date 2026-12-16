@@ -10,9 +10,12 @@ cards_dir = Path('cards')
 chars_dir = cards_dir / "characters"
 abilities_dir = cards_dir / "abilities"
 # get only the ids (file names without extensions)
-char_ids = [file.name.split(".")[0] for file in chars_dir.glob("*.yaml")]
+char_ids = [
+    file.name.split(".")[0] for file in chars_dir.glob("*.yaml")
+    if not file.name.startswith("U_")]  # exclude unobtainable cards
 ability_ids = [
-    file.name.split(".")[0] for file in abilities_dir.glob("*.yaml")]
+    file.name.split(".")[0] for file in abilities_dir.glob("*.yaml")
+    if not file.name.startswith("U_")]
 all_ids = char_ids + ability_ids
 
 class CardType(Enum):
