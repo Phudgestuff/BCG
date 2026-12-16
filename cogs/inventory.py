@@ -8,6 +8,7 @@ import cards.card_utils as cutil
 class ViewCog(commands.Cog):
     def __init__(self, bot: commands.InteractionBot):
         self.bot = bot
+        self.page_entries = 10
 
     @commands.slash_command(description="View your cards")
     async def view(self, ctx: disnake.ApplicationCommandInteraction):
@@ -97,12 +98,12 @@ class ViewCog(commands.Cog):
             await ctx.response.send_message("You have not joined BCG.", ephemeral=True)
             return
 
-        last_page, cards_list = self.get_cards_between_indicies(uid, 0, 5)
+        last_page, cards_list = self.get_cards_between_indicies(uid, 0, self.page_entries)
         cards_display = self.format_inventory_page(cards_list, 0)
         if last_page:
             next_indicies = (-1, -1)
         else:
-            next_indicies = (5, 11)
+            next_indicies = (self.page_entries, self.page_entries*2)
 
         await self.send_inventory_message(
             ctx,
@@ -135,13 +136,13 @@ class ViewCog(commands.Cog):
         # set to (-1, -1) if they are out of range
         # if there exists a next page
         if not last_page:
-            next_indicies = (end_i, end_i + 5)
+            next_indicies = (end_i, end_i + self.page_entries)
         else:
             next_indicies = (-1, -1)
 
         # if there exists a previous page
         if start_i > 0:
-            prev_indicies = (start_i - 5, start_i)
+            prev_indicies = (start_i - self.page_entries, start_i)
         else:
             prev_indicies = (-1, -1)
 
