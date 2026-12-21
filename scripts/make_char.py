@@ -68,6 +68,7 @@ defence:
 speed: {speed}
 # BST: {bst}
 # BST (incl. speed): {bst_speed}
+# health: {defence['magic'] + defence['power'] + defence['spirit']}
 
 # special: 
 # passive:
