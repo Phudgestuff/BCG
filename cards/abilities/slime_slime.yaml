@@ -1,0 +1,19 @@
+name: Slime Slime Fruit
+dnd: One Piece
+
+image: no
+
+description: |
+  Goo! Slimy goo!
+
+attack:
+  magic: 1
+  power: 1.2
+  spirit: 1
+defence:
+  magic: 1
+  power: 1.4
+  spirit: 1
+speed: 1
+
+special: goo  # makes the opponent unable to switch out

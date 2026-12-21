@@ -1,0 +1,19 @@
+name: Chakra Chakra Fruit
+dnd: One Piece
+
+image: no
+
+description: |
+  Open your third eye... and then blow up.
+
+attack:
+  magic: 1.3
+  power: 1
+  spirit: 1
+defenc:
+  magic: 1.1
+  power: 1
+  spirit: 1
+speed: 1
+
+special: big_bang

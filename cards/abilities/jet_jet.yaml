@@ -1,0 +1,19 @@
+name: Jet Jet Fruit
+dnd: One Piece 200
+
+image: no
+
+description: |
+  Three, two, one, blast off.
+
+attack:
+  magic: 1
+  power: 1.4
+  spirit: 1
+defence:
+  magic: 1
+  power: 1
+  spirit:
+speed: 1.7
+
+special: jet_comet

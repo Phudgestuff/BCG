@@ -1,0 +1,23 @@
+name: Taco Bob
+dnd: One Piece 200
+
+image: no
+
+description: |
+  "The Lunar Dragon." The captain of the Ark. The half-lunarian who found the One Piece and spawned the New Great Age of Piracy.
+
+attack:
+  magic: 36
+  power: 70
+  spirit: 72
+defence:
+  magic: 33
+  power: 69
+  spirit: 60
+speed: 63
+
+passive: jet_chop
+
+custom_specials:
+  time_time: take_it_back   # rewinds three turns
+  jet_jet: mach_five

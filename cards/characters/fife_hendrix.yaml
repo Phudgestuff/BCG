@@ -1,0 +1,20 @@
+name: Fife Hendrix
+dnd: One Piece 200
+
+image: no
+
+description: |
+  "Emperor Killer." Musician of the Ark; his songs were heard across the land, but they proved deadly to any celestial dragon.
+
+attack:
+  magic: 80
+  power: 39
+  spirit: 47
+defence:
+  magic: 30
+  power: 91
+  spirit: 58
+speed: 83
+
+custom_specials:
+  sound_sound: melon

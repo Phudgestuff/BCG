@@ -1,0 +1,25 @@
+name: Takai
+dnd: Burrito
+
+image: no
+
+# extend this
+description: |
+  A founding member of the peccarm, with a prolific set of abilities.
+
+attack:
+  magic: 89 # k suite
+  power: 64
+  spirit: 64
+defence:
+  magic: 65
+  power: 80
+  spirit: 55
+speed: 50
+
+special: fitz
+
+passive: collector
+
+custom_specials:
+  via_animae: k_soul

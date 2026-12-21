@@ -1,0 +1,19 @@
+name: Via Animae
+dnd: Burrito
+
+image: no
+
+description: |
+  K everything!
+
+attack:
+  magic: 1.15
+  power: 1.2
+  spirit: 1.1
+defence:
+  magic: 1
+  power: 1
+  spirit: 1
+speed: 1
+
+special: k_nuke

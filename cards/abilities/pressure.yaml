@@ -1,0 +1,19 @@
+name: Pressure
+dnd: JoJo's
+
+image: no
+
+description: |
+  Don't carry the weight of the world. Hand it to someone.
+
+attack:
+  magic: 1.3
+  power: 1.4
+  spirit: 1
+defence:
+  magic: 1
+  power: 1.3
+  spirit: 1
+speed: 1.5
+
+special: molten_punch

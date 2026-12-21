@@ -1,0 +1,19 @@
+name: Sla'kil
+dnd: One Piece 200
+
+image: no
+
+description: |
+  Blow your opponent away. Literally.
+
+attack:
+  magic: 1.2
+  power: 1
+  spirit: 1
+defence:
+  magic: 1
+  power: 1
+  spirit: 1
+speed: 1.1
+
+special: gust

@@ -1,0 +1,18 @@
+name: Time Time Fruit
+dnd: One Piece 200
+
+image: no
+
+description: |
+  "Roads? Where we're going, we don't need roads..."
+
+attack:
+  magic: 1
+  power: 1
+  spirit: 1.4
+defence:
+  magic: 1
+  power: 1.2
+  spirit: 1
+
+special: they_didnt_know  # resurrects a character

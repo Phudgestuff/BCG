@@ -1,0 +1,23 @@
+name: Takai Valera
+dnd: One Piece
+
+image: no
+
+description: |
+  "The Steel God." The fighter of the Ark; a man who has lived two lifetimes, and a pirate every time.
+
+attack:
+  magic: 38
+  power: 77
+  spirit: 65
+defence:
+  magic: 33
+  power: 80
+  spirit: 60
+speed: 59
+
+passive: two_lifetimes
+
+custom_specials:
+  chakra_chakra: start_the_cycle
+  metal_metal: mould_five

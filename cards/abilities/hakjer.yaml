@@ -1,0 +1,19 @@
+name: Hakjer
+dnd: Burrito
+
+image: no
+
+description: |
+  Aim for the heart. Fire at the soul.
+
+attack:
+  magic: 1
+  power: 1.3
+  spirit: 1.5
+defence:
+  magic: 1
+  power: 1
+  spirit: 1
+speed: 1
+
+special: soul_blast

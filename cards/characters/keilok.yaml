@@ -1,0 +1,25 @@
+name: Keilok
+dnd: Burrito
+
+image: no
+
+description: |
+  The King of the Pertyr. Has lived over 7 million years in purgatory; the supreme master of pressure.
+
+attack:
+  magic: 60   # kygish magic
+  power: 71   # pressure
+  spirit: 90  # creator of hakjer
+defence:
+  magic: 55
+  power: 45
+  spirit: 80
+speed: 50
+
+special: fusion
+
+passive: aid_of_ztri
+
+custom_specials:
+  pressure: black_hole
+  hakjer: soul_snipe
