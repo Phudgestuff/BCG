@@ -12,9 +12,9 @@ description: |
 
 # stats
 attack:
-  magic: 1
-  power: 1
-  spirit: 1
+  magic: 1  # non-physical powers
+  power: 1  # physical powers
+  spirit: 1 # powers not affecting the body + haki
 
 defence:
   magic: 1
