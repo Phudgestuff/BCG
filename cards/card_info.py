@@ -10,7 +10,7 @@ class CharInfo(TypedDict, total=True):
     defence: dict[str, int]
     speed: int
     special: NotRequired[str | None]
-    passive: str | None
+    passive: NotRequired[str | None]
     custom_specials: NotRequired[dict[str, str] | None]
 
 class AbilityInfo(TypedDict, total=True):
