@@ -1,3 +1,6 @@
+import sys
+if sys.version_info < (3, 14):
+    sys.exit("Python 3.14 or newer is required to run this bot")
 import json
 from db.db import close_db_connection
 from pathlib import Path
