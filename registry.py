@@ -1,8 +1,11 @@
+from __future__ import annotations
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from game_engine.game_state import GameState
 from collections.abc import Callable
-from game_engine.game_state import GameState
 
-Special = Callable[[GameState, int], None]
-Passive = Callable[[GameState, int], None]
+Special = Callable[["GameState", int], None]
+Passive = Callable[["GameState", int], None]
 _SPECIAL_REGISTRY: dict[str, tuple[Special, str]] = {}
 _PASSIVE_REGISTRY: dict[str, tuple[Passive, str]] = {}
 
