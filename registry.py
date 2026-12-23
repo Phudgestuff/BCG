@@ -1,8 +1,8 @@
 from collections.abc import Callable
-from typing import Any
+from game_engine.game_state import GameState
 
-Special = Callable[..., Any]
-Passive = Callable[..., Any]
+Special = Callable[[GameState, int], None]
+Passive = Callable[[GameState, int], None]
 _SPECIAL_REGISTRY: dict[str, tuple[Special, str]] = {}
 _PASSIVE_REGISTRY: dict[str, tuple[Passive, str]] = {}
 
